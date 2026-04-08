@@ -38,7 +38,7 @@ public class LoadBalancer {
         ExecutorService pool = Executors.newFixedThreadPool(50);
         ServerSocket serverSocket = new ServerSocket(PORT);
 
-        startHealthChecker();
+//        startHealthChecker();
 
         System.out.println("TCP LB listening on port " + PORT);
 

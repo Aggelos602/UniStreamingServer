@@ -18,12 +18,41 @@ public class Endpoints {
         );
     }
 
-    public static Map<String, Object> StartStreaming(List<String> body){
-        for(int i = 0; i<body.size(); i++){
-            System.out.println("Body[" + i +"]: " + body.get(i));
+    public static Map<String, Object> StartStreaming(Map<String, Object> body){
+        if (body == null || !body.containsKey("videoName") || !body.containsKey("resolution")) {
+            return Map.of(
+                    "status", "error",
+                    "message", "Missing parameters. Required: videoName, resolution"
+            );
         }
 
-        return null;
+        String videoName = body.get("videoName").toString();
+        String resolution = body.get("resolution").toString();
+
+        System.out.println("Video Name: " + videoName);
+        System.out.println("Resolution: " + resolution);
+
+        if (!VideoStreamer.videoExists(videoName)) {
+            return Map.of(
+                    "status", "error",
+                    "message", "Video not found: " + videoName
+            );
+        }
+
+        List<String> validResolutions = List.of("240p", "360p", "480p", "720p", "1080p");
+        if (!validResolutions.contains(resolution)) {
+            return Map.of(
+                    "status", "error",
+                    "message", "Invalid resolution. Valid options: " + validResolutions
+            );
+        }
+
+        return Map.of(
+                "status", "ok",
+                "message", "Streaming started",
+                "videoName", videoName,
+                "resolution", resolution
+        );
     }
 
 }

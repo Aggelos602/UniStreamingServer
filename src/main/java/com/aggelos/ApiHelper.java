@@ -12,7 +12,7 @@ import static com.aggelos.Endpoints.*;
 public class ApiHelper {
     public static class ApiRequest {
         @SerializedName("body")
-        private List<String> body;
+        private Map<String, Object> body;
 
         @SerializedName("method")
         private String method;
@@ -26,7 +26,7 @@ public class ApiHelper {
         public String getPath() {
             return path;
         }
-        public List<String> getBody() {
+        public Map<String, Object> getBody() {
             if(getMethod().equals("post")) {
                 return body;
             }
@@ -35,12 +35,8 @@ public class ApiHelper {
     }
 
     static ApiRequest ConvertToJson(String resp){
-        resp = resp.replace('=', ':');
-        resp = resp.replaceAll("([a-zA-Z0-9]+)(?=[:,])", "\"$1\"");
-
         Gson gson = new Gson();
-
-        return gson.fromJson(resp, (Type) ApiRequest.class);
+        return gson.fromJson(resp, ApiRequest.class);
     }
 
     public Map<String, Object> Handle(String json) {
@@ -73,12 +69,11 @@ public class ApiHelper {
         return response;
     }
 
-    private Map<String, Object> Post(String path, List<String> body){
+    private Map<String, Object> Post(String path, Map<String, Object> body) {
         Map<String, Object> response = switch (path) {
             case "startStreaming" -> StartStreaming(body);
             default -> error("Unknown path");
         };
-
         return response;
     }
 
